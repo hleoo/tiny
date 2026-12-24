@@ -116,14 +116,36 @@ zebra:E(27,18,8,14,'#fff',-25)+E(73,18,8,14,'#fff',25)+E(27,19,4,9,'#ffc1dc',-25
 ART.queen=ART.kitten.replace(/#ffdcb5/g,'#fff3fb').replace(/#ffcf9f/g,'#f2dcf5').replace(/#f2ab6d/g,'#d9b5ec')+P('M30 27L26 5 39 15 50 1 61 15 74 5 70 27z','#ffd447')+E(50,20,3.500,3.500,'#ff7fae')+E(38,21,2.500,2.500,'#8cc0fb')+E(62,21,2.500,2.500,'#8cc0fb');
 const svg=(k,c='')=>`<svg viewBox="0 0 100 100" class="${c}" aria-hidden="true">${ART[k]}</svg>`;
 
+/* ---- ice creams: every one has its own shape and its own color ---- */
+const cone=(y=52)=>P(`M26 ${y}L46 95q4 4 8 0L74 ${y}z`,'#f2c184')+L(`M36 ${y+5}l23 23M64 ${y+5}L41 ${y+28}`,'#dfa05a',2.500);
+const stick=E(50,93,6,5,'#dba56a')+`<rect x="44" y="70" width="12" height="24" rx="5" fill="#edc088"/>`;
+const spr=(a,c=['#fff','#ffe169','#8cc0fb','#ff8fc4'])=>a.map((q,i)=>`<rect x="${q[0]-3.500}" y="${q[1]-1.500}" width="7" height="3" rx="1.500" fill="${c[i%c.length]}" transform="rotate(${i*47} ${q[0]} ${q[1]})"/>`).join('');
+const drip=(y,c)=>P(`M18 ${y}q0 15 9 15 8 0 9-7 4 9 14 9t14-9q1 7 9 7 9 0 9-15z`,c);
+Object.assign(ART,{
+/* one big pink scoop */
+icepink:cone()+E(50,36,32,29,'#ff9ccb')+drip(42,'#ff9ccb')+E(50,8,6.500,6.500,'#f4476f')+L('M51 3q3-4 8-3','#7cc487',2.200)+shine(32,22)+spr([[62,16],[72,30],[40,14]])+face(50,38,1.100),
+/* blue soft serve swirl */
+iceblue:cone(60)+E(50,57,33,12,'#6db8ff')+E(50,43,26,12,'#8fcbff')+E(50,29,19,11,'#6db8ff')+P('M36 24Q40 12 54 2q8 10 9 22z','#8fcbff')+shine(35,40,5,2.600)+face(50,47,1.050),
+/* green popsicle, dipped in chocolate */
+icegreen:stick+P('M22 34C22 4 78 4 78 34V68q0 8-8 8H30q-8 0-8-8z','#7fdba4')+P('M22 34C22 4 78 4 78 34q-5 8-10 1-5 8-11 1-6 8-12 0-6 7-11 0-6 6-12-2z','#8d5a4a')+shine(33,22,3.500,6,20)+spr([[44,18],[60,22],[52,10]])+face(50,54,1.100),
+/* purple sundae in a cup */
+icepurple:P('M24 58H76L69 90q-1 4-5 4H36q-4 0-5-4z','#fff')+P('M26 68H74L72 78H28z','#ffb0d8')+E(34,46,20,19,'#b98cf5')+E(66,46,20,19,'#cda8ff')+E(50,34,22,21,'#a974ee')+`<rect x="18" y="55" width="64" height="9" rx="4.500" fill="#ffd9ec"/>`+L('M66 28L78 6','#f0b468',6)+E(50,11,6,6,'#f4476f')+shine(40,24,5,3)+face(50,40,1.050),
+/* yellow double scoop */
+iceyellow:cone(60)+E(50,51,32,20,'#ffb648')+drip(53,'#ffb648')+E(50,27,25,23,'#ffe25e')+shine(37,16)+spr([[60,10],[68,24]],['#ff8fc4','#8cc0fb'])+face(50,29,1.050),
+/* rainbow popsicle */
+icerainbow:stick+`<clipPath id="ic-r"><path d="M22 34C22 2 78 2 78 34V68q0 8-8 8H30q-8 0-8-8z"/></clipPath><g clip-path="url(#ic-r)">${RB.map((c,i)=>`<rect x="20" y="${8+i*11.500}" width="60" height="12.500" fill="${c}"/>`).join('')}</g>`+shine(34,24,3.500,7,20)+face(50,46,1.150),
+/* chocolate bear bar */
+icebear:stick+E(28,20,13,13,'#9a6350')+E(72,20,13,13,'#9a6350')+E(28,20,6.500,6.500,'#ffc1dc')+E(72,20,6.500,6.500,'#ffc1dc')+`<rect x="18" y="14" width="64" height="62" rx="28" fill="#b27a62"/>`+E(50,57,17,13,'#ffe6cf')+shine(33,26,5,3)+eye(36,42,1.150)+eye(64,42,1.150)+E(50,52,4.500,3.200,INK)+L('M45 59q5 5 10 0',INK,2)+E(27,52,5,3.200,'#ff9fa8')+E(73,52,5,3.200,'#ff9fa8')
+});
+
 const $=s=>document.querySelector(s),ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[ri(0,a.length-1)],shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* picture cards, with the words the voice says */
-const POOL={bunny:'Bunny',kitten:'Kitty',fish:'Fish',mermaid:'Mermaid',octopus:'Octopus',whale:'Whale',turtle:'Turtle',crab:'Crab',jelly:'Jellyfish',shell:'Seashell',heart:'Pink heart',star:'Yellow star',circle:'Blue circle',triangle:'Green triangle',square:'Orange square',diamond:'Purple diamond',flower:'Pink flower'};
+const POOL={bunny:'Bunny',kitten:'Kitty',fish:'Fish',mermaid:'Mermaid',octopus:'Octopus',whale:'Whale',turtle:'Turtle',crab:'Crab',jelly:'Jellyfish',shell:'Seashell',icepink:'Strawberry ice cream',iceblue:'Blueberry ice cream',icegreen:'Mint popsicle',icepurple:'Grape ice cream',iceyellow:'Mango ice cream',icerainbow:'Rainbow popsicle',icebear:'Chocolate bear ice cream'};
 const ABC={A:['apple','Apple'],B:['bunny','Bunny'],C:['kitten','Cat'],D:['duck','Duck'],E:['egg','Egg'],F:['fish','Fish'],G:['grapes','Grapes'],H:['heart','Heart'],I:['icecream','Ice cream'],J:['jelly','Jellyfish'],K:['kite','Kite'],L:['lollipop','Lollipop'],M:['mermaid','Mermaid'],N:['narwhal','Narwhal'],O:['octopus','Octopus'],P:['penguin','Penguin'],Q:['queen','Queen'],R:['rainbow','Rainbow'],S:['star','Star'],T:['turtle','Turtle'],U:['umbrella','Umbrella'],V:['violet','Violet'],W:['whale','Whale'],X:['xylophone','Xylophone'],Y:['yarn','Yarn'],Z:['zebra','Zebra']};
-const AZ=Object.keys(ABC),LV=13,pairsFor=l=>l<3?3:l<7?4:l<11?5:6;
-/* one friend, one sea animal and one color shape first, for a good mix in each level */
-const G1=['bunny','kitten','mermaid'],G2=['fish','octopus','whale','turtle','crab','jelly','shell'],G3=['heart','star','circle','triangle','square','diamond','flower'];
+const AZ=Object.keys(ABC),LV=13,pairsFor=l=>l<4||l%3===0?2:3;
+/* few cards on purpose: 6 to begin with and never more than 8, from different groups for a good mix */
+const G1=['bunny','kitten','mermaid'],G2=['fish','octopus','whale','turtle','crab','jelly','shell'],G3=['icepink','iceblue','icegreen','icepurple','iceyellow','icerainbow','icebear'];
 
 /* saved on this device: one set of progress for each name */
 const KEY='peekaboo-pairs-v1';let all={mute:false,kids:{}};try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.kids)all=d}catch(e){}
@@ -157,7 +179,7 @@ function world(l){if(l===scene)return;scene=l;const t=TINT[l%4],ty=l%3,x=[];for(
  let s=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${t[0]}"/><stop offset=".6" stop-color="${t[1]}"/><stop offset="1" stop-color="${t[2]}"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#sky)"/>`;
  if(ty===0)s+=cloud(250,190,1.500)+cloud(1330,150,1.700)+cloud(820,110,1,.6)+`<path d="M0 760Q400 640 800 740T1600 700V1000H0z" fill="#d3bcfa"/><path d="M0 850Q500 750 900 850T1600 820V1000H0z" fill="#bb9bf2"/>`+x.map((q,i)=>at(i%3?'flower':'violet',q-30,870+((i*37)%60),62)).join('');
  else if(ty===1)s+=[200,520,900,1300].map(q=>`<path d="M${q} 0h110l110 1000h-260z" fill="#fff" opacity=".13"/>`).join('')+at('whale',1200,170,190,.55)+at('fish',210,230,110,.55)+at('jelly',760,120,110,.5)+`<path d="M0 880Q400 800 800 870T1600 850V1000H0z" fill="#e6cdf9"/>`+x.map((q,i)=>`<path d="M${q} 960q-26-40 0-80t0-80" fill="none" stroke="${i%2?'#a37fe8':'#8fc7c9'}" stroke-width="16" stroke-linecap="round" opacity=".75"/>`).join('')+at('shell',300,850,95)+at('crab',1010,840,110)+at('star',640,880,75)+at('turtle',1330,820,130);
- else s+=RB.map((c,i)=>`<circle cx="800" cy="1010" r="${760-i*42}" fill="none" stroke="${c}" stroke-width="43" opacity=".42"/>`).join('')+cloud(200,250,1.300)+cloud(1400,230,1.400)+at('star',480,90,90,.7)+at('heart',1080,100,90,.7)+at('circle',90,420,90,.6)+at('diamond',1420,430,90,.6)+x.map((q,i)=>cloud(q,960+(i%2)*20,1.500,1)).join('');
+ else s+=RB.map((c,i)=>`<circle cx="800" cy="1010" r="${760-i*42}" fill="none" stroke="${c}" stroke-width="43" opacity=".42"/>`).join('')+cloud(200,250,1.300)+cloud(1400,230,1.400)+at('star',480,90,90,.7)+at('heart',1080,100,90,.7)+at('iceblue',90,420,90,.75)+at('icepink',1420,430,90,.75)+x.map((q,i)=>cloud(q,960+(i%2)*20,1.500,1)).join('');
  $('#bg').innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">${s}</svg>`+Array.from({length:9},(_,i)=>{const w=ri(16,34),d=rnd(13,24);return `<div class="float" style="left:${rnd(2,96)}%;width:${w}px;animation-duration:${d}s;animation-delay:-${rnd(0,d)}s;opacity:.75">${ty===1?`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.500" fill="#fff" opacity=".45" stroke="#fff" stroke-width="1.500"/><circle cx="7" cy="7" r="2" fill="#fff"/></svg>`:`<svg viewBox="0 0 100 100"><path d="${i%2?HEART:STAR}" fill="${CC[i%5]}"/></svg>`}</div>`}).join('')}
 
 /* game */
@@ -167,7 +189,7 @@ function start(){run++;S='start';bits=[];syn&&syn.cancel();level=me.level%LV;wor
  $('#ui').innerHTML=`<div class="scr"><div class="col"><h1>${name?'Hi '+esc(name)+'!':'Peekaboo Pairs'}</h1><div class="duo">${svg('bunny')}${svg('mermaid')}${svg('kitten')}</div><button class="play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 4.500l12.500 7.500L7 19.500z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></button><div class="abc">${Array.from({length:LV},(_,i)=>`<span class="${i===level?'now':''}">${[0,1].map(j=>{const a=AZ[i*2+j];return `<button data-l="${a}" class="${me.got.includes(a)?'on':''}" aria-label="Letter ${a}">${a}</button>`}).join('')}</span>`).join('')}</div></div></div>`;
  $('.play').onclick=()=>{wake();sfx.flip();play(level)};
  document.querySelectorAll('.abc button').forEach(b=>b.onclick=()=>{wake();const a=b.dataset.l;if(me.got.includes(a)){surprise(a,()=>{})}else{sfx.flip();say(a)}})}
-function chooseCards(l){const ban=[ABC[AZ[l*2]][0],ABC[AZ[l*2+1]][0]],ok=k=>!ban.includes(k),a=shuffle(G1.filter(ok)),b=shuffle(G2.filter(ok)),c=shuffle(G3.filter(ok)),out=[];const n=pairsFor(l);for(let i=0;out.length<n;i++){const g=[a,b,c][i%3];if(g.length)out.push(g.pop())}return out}
+function chooseCards(l){const ban=[ABC[AZ[l*2]][0],ABC[AZ[l*2+1]][0]],ok=k=>!ban.includes(k),a=shuffle(G1.filter(ok)),b=shuffle(G2.filter(ok)),c=shuffle(G3.filter(ok)),gs=shuffle([a,b,c]),out=[];const n=pairsFor(l);for(let i=0;out.length<n;i++){const g=gs[i%3];if(g.length)out.push(g.pop())}return out}
 function play(l){run++;S='play';level=l;me.level=l;save();world(l);open=[];miss=0;lock=true;$('#ui').innerHTML='';$('#wow').hidden=true;
  const lets=[AZ[l*2],AZ[l*2+1]];$('#gems').innerHTML=lets.map(a=>`<div class="gem" data-g="${a}">${a}</div>`).join('');
  deck=shuffle([...chooseCards(l).flatMap(k=>[{k},{k}]),...lets.map(a=>({let:a}))]);

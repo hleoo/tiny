@@ -2,7 +2,7 @@
 
 <img src="images/banner.png" alt="Tiny Games, with a bunny and a kitten under a rainbow" width="100%">
 
-**Four cute little games for kids. No ads, no accounts, no internet needed after the first visit.**
+**Seven cute little games for kids. No ads, no accounts, no internet needed after the first visit.**
 
 ### [🎈 Play now 🎈](https://hleoo.github.io/tiny/)
 
@@ -15,13 +15,13 @@
 <td width="50%" valign="top">
 <a href="https://hleoo.github.io/tiny/balloon-math/"><img src="images/balloon-math.jpg" alt="Balloon Math Pop: balloons with numbers floating over a bunny meadow"></a>
 <h3>🎈 Balloon Math Pop</h3>
-Pop the balloon with the right answer. 63 levels climb gently from 2 + 3 to times tables and three-number questions, each with its own background.
+Pop the balloon with the right answer. 63 levels climb gently from 2 + 3 to times tables and three-number questions, with easy ones mixed in and a new background every time.
 <br><br><b>Age 6 and up</b>
 </td>
 <td width="50%" valign="top">
-<a href="https://hleoo.github.io/tiny/peekaboo-pairs/"><img src="images/peekaboo-pairs.jpg" alt="Peekaboo Pairs: cards with animals and smiling shapes"></a>
+<a href="https://hleoo.github.io/tiny/peekaboo-pairs/"><img src="images/peekaboo-pairs.jpg" alt="Peekaboo Pairs: cards with animals and smiling ice creams"></a>
 <h3>🐰 Peekaboo Pairs</h3>
-Find the matching pictures. Two letters hide in every level, and each one brings a rainbow surprise.
+Find the matching animals, sea friends and ice creams. Two letters hide in every level, and each one brings a rainbow surprise.
 <br><br><b>Age 3 and up</b>
 </td>
 </tr>
@@ -37,6 +37,28 @@ A pretend cash register for playing shop with real toys. Scan, take coins or a c
 <h3>🌸 Letter Garden</h3>
 Guide the bee along each capital letter and watch flowers bloom behind it. Wobbly lines are welcome.
 <br><br><b>Age 3 and up</b>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://hleoo.github.io/tiny/magic-fishing/"><img src="images/magic-fishing.jpg" alt="Magic Fishing: colorful fish in bubbles under a bunny and kitten in a boat"></a>
+<h3>⭐ Magic Fishing</h3>
+Catch 24 smiling fish in magic bubbles, then watch them leap home over a rainbow. Five starfish open a brand new sea.
+<br><br><b>Age 3 and up</b>
+</td>
+<td width="50%" valign="top">
+<a href="https://hleoo.github.io/tiny/balloon-party/"><img src="images/balloon-party.jpg" alt="Balloon Party: five apples above balloons with numbers"></a>
+<h3>🎉 Balloon Party</h3>
+Count the pictures, then pop the balloon with the right number. Touch each picture to count out loud. It grows slowly up to 12, with easy ones mixed in.
+<br><br><b>Age 3 and up</b>
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top" align="center">
+<a href="https://hleoo.github.io/tiny/tidy-up/"><img src="images/tidy-up.jpg" width="62%" alt="Tidy Up!: a messy bedroom and a card that says SOCKS"></a>
+<h3>🧦 Tidy Up!</h3>
+Read the word, then find the things in a messy room. A small picture helps early readers, and some things hide under others.
+<br><br><b>Age 3 and up</b>, with a harder mode for confident readers
 </td>
 </tr>
 </table>
@@ -69,6 +91,9 @@ tiny/
 ├── peekaboo-pairs/
 ├── bunny-mart/
 ├── letter-garden/
+├── magic-fishing/
+├── balloon-party/
+├── tidy-up/
 └── images/               pictures for this page
 ```
 
