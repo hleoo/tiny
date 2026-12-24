@@ -1,7 +1,7 @@
 /* Keeps the games on the device after the first visit, so they open without internet.
    Online, the newest version always comes first. */
-const CACHE = 'tiny-games-v1';
-const FILES = ['./', 'index.html', 'icon.png', 'balloon-math/index.html', 'peekaboo-pairs/index.html', 'bunny-mart/index.html'];
+const CACHE = 'tiny-games-v2';
+const FILES = ['./', 'index.html', 'icon.png', 'balloon-math/index.html', 'peekaboo-pairs/index.html', 'bunny-mart/index.html', 'letter-garden/index.html'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
