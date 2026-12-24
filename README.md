@@ -117,8 +117,9 @@ tiny/
 
 1. Make a folder with its own `index.html`.
 2. Add a button for it in the main `index.html`.
-3. Add its path to `FILES` in `sw.js`, and raise the number in `CACHE`.
-4. Save its progress under a new name, because all the games share the same browser storage.
+3. To give it a NEW badge, add it to `NEW` in the same file. Each player sees the badge until they open the game.
+4. Add its path to `FILES` in `sw.js`, and raise the number in `CACHE`.
+5. Save its progress under a new name, because all the games share the same browser storage.
 
 ## 💜 Thanks
 

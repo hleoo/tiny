@@ -18,16 +18,19 @@ form{display:flex;gap:8px;max-width:100%}input{width:min(230px,52vw);font-size:2
 .ok{background:#e0317f;color:#fff;border-radius:99px;padding:8px 20px;font-size:22px}
 .games{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;width:min(1180px,100%)}
 .game{flex:1 1 230px;max-width:290px;text-decoration:none;color:inherit;border-radius:44px;border:8px solid #fff;overflow:hidden;background:#fff;box-shadow:0 10px 0 #b98be0,0 22px 40px rgba(75,29,110,.22);transition:transform .15s}
+.game{position:relative}.new{position:absolute;right:9px;top:9px;background:#e0317f;color:#fff;border:4px solid #fff;border-radius:99px;padding:3px 14px;font-size:21px;line-height:1.15;letter-spacing:.04em;box-shadow:0 4px 0 rgba(75,29,110,.28);transform:rotate(6deg);animation:nb 1.600s ease-in-out infinite}@keyframes nb{50%{transform:rotate(-4deg) scale(1.1)}}
 .game:hover{transform:translateY(-5px)}.game:active{transform:translateY(6px)}
 .game svg{display:block;width:100%}.game strong{display:block;font-size:29px;line-height:1.1;padding:13px 10px 15px;font-weight:700}
 @media(max-width:1080px){.games{width:min(800px,100%);gap:18px}.game{flex-basis:210px;max-width:250px}}
-@media(max-width:640px){.games{gap:14px}.game{flex-basis:140px;max-width:calc(50% - 7px);border-radius:30px;border-width:5px}h1{-webkit-text-stroke-width:9px}body{gap:20px}.game strong{font-size:18px;padding:9px 4px 11px}}
-@media(max-height:500px) and (orientation:landscape){body{gap:12px;padding-top:12px;padding-bottom:14px}h1{font-size:42px;-webkit-text-stroke-width:8px}.who{padding:7px 14px;font-size:18px}.nm,.ok,input{font-size:18px;padding-top:6px;padding-bottom:6px}.games{width:100%;gap:10px;display:grid;grid-template-columns:repeat(9,1fr)}.game{flex:1 1 140px;max-width:none;border-radius:26px;border-width:5px}.game strong{font-size:14px;padding:6px 3px 8px}}
+@media(max-width:640px){.games{gap:14px}.game{flex-basis:140px;max-width:calc(50% - 7px);border-radius:30px;border-width:5px}h1{-webkit-text-stroke-width:9px}body{gap:20px}.game strong{font-size:18px;padding:9px 4px 11px}.new{font-size:15px;padding:2px 9px;border-width:3px;right:5px;top:5px}}
+@media(max-height:500px) and (orientation:landscape){body{gap:12px;padding-top:12px;padding-bottom:14px}h1{font-size:42px;-webkit-text-stroke-width:8px}.who{padding:7px 14px;font-size:18px}.nm,.ok,input{font-size:18px;padding-top:6px;padding-bottom:6px}.games{width:100%;gap:10px;display:grid;grid-template-columns:repeat(9,1fr)}.game{flex:1 1 140px;max-width:none;border-radius:26px;border-width:5px}.game strong{font-size:14px;padding:6px 3px 8px}.new{font-size:11px;padding:1px 6px;border-width:2px;right:3px;top:3px}}
+@media(prefers-reduced-motion:reduce){.new{animation:none}}
 </style></head><body>
 <svg id="sky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 <h1>Tiny <b>Games</b></h1>
 <div class="who" id="who"></div>
 <nav class="games">
+ <a class="game" href="jingle-plane/index.html"><svg viewBox="0 0 320 210" id="p9"></svg><strong>Jingle Plane</strong></a>
  <a class="game" href="balloon-math/index.html#menu"><svg viewBox="0 0 320 210" id="p1"></svg><strong>Balloon Math Pop</strong></a>
  <a class="game" href="peekaboo-pairs/index.html"><svg viewBox="0 0 320 210" id="p2"></svg><strong>Peekaboo Pairs</strong></a>
  <a class="game" href="bunny-mart/index.html"><svg viewBox="0 0 320 210" id="p3"></svg><strong>Bunny Mart</strong></a>
@@ -36,7 +39,6 @@ form{display:flex;gap:8px;max-width:100%}input{width:min(230px,52vw);font-size:2
  <a class="game" href="balloon-party/index.html"><svg viewBox="0 0 320 210" id="p6"></svg><strong>Balloon Party</strong></a>
  <a class="game" href="tidy-up/index.html"><svg viewBox="0 0 320 210" id="p7"></svg><strong>Tidy Up!</strong></a>
  <a class="game" href="bunny-piano/index.html"><svg viewBox="0 0 320 210" id="p8"></svg><strong>Bunny Piano</strong></a>
- <a class="game" href="jingle-plane/index.html"><svg viewBox="0 0 320 210" id="p9"></svg><strong>Jingle Plane</strong></a>
 </nav>
 <script>
 (()=>{"use strict";
@@ -184,18 +186,23 @@ $('#p5').innerHTML='<rect width="320" height="210" fill="#ffe3f1"/>'+RB.map((c,i
 const KEY='tiny-player';let d={name:'',names:[]};try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.names))d=x;else{const b=JSON.parse(localStorage.getItem('balloon-math-pop-v1'));if(b){d.names=[...new Set(b.runs.map(r=>r.name))].slice(-6);d.name=d.names.includes(b.last)?b.last:d.names[0]||''}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
 /* renaming moves the saved progress of every game along with the name */
-const KIDS=['peekaboo-pairs-v1','bunny-mart-v1','letter-garden-v1','magic-fishing-v1','counting-party-v1','tidy-up-v1','bunny-piano-v1','jingle-plane-v1'],id=n=>'k:'+n.trim().toLowerCase();
+const KIDS=['peekaboo-pairs-v1','bunny-mart-v1','letter-garden-v1','magic-fishing-v1','counting-party-v1','tidy-up-v1','bunny-piano-v1','jingle-plane-v1','tiny-seen-v1'],id=n=>'k:'+n.trim().toLowerCase();
 function store(k,f){try{const x=JSON.parse(localStorage.getItem(k));if(x){f(x);localStorage.setItem(k,JSON.stringify(x))}}catch(e){}}
 function rename(a,b){const p=id(a),q=id(b),move=o=>{if(o&&p!==q&&o[p]!==undefined){o[q]=o[p];delete o[p]}};KIDS.forEach(k=>store(k,x=>move(x.kids)));
  store('balloon-math-pop-v1',x=>{move(x.reach);(x.runs||[]).forEach(r=>{if(id(r.name)===p)r.name=b});if(x.last&&id(x.last)===p)x.last=b});
  d.names=d.names.map(n=>n===a?b:n);if(d.name===a)d.name=b;save()}
 /* removing only hides the name; adding it again brings the progress back */
 function remove(a){d.names=d.names.filter(n=>n!==a);if(d.name===a)d.name=d.names[0]||'';save()}
+/* NEW badge: on the newest games, for each player, until that player has opened the game */
+const NEW={'jingle-plane':'jingle-plane-v1','bunny-piano':'bunny-piano-v1'},SEEN='tiny-seen-v1',read=k=>{try{return(JSON.parse(localStorage.getItem(k))||{}).kids||{}}catch(e){return{}}};
+function badges(){const me=id(d.name),seen=read(SEEN)[me]||{};for(const a of document.querySelectorAll('.game')){const g=a.getAttribute('href').split('/')[0],b=a.querySelector('.new'),on=NEW[g]&&!seen[g]&&!read(NEW[g])[me];if(on&&!b)a.append(mk('span','new','NEW'));else if(!on&&b)b.remove()}}
+document.querySelector('.games').addEventListener('click',e=>{const a=e.target.closest('.game');if(!a)return;const g=a.getAttribute('href').split('/')[0];if(!NEW[g])return;const kids=read(SEEN),me=id(d.name);(kids[me]=kids[me]||{})[g]=1;try{localStorage.setItem(SEEN,JSON.stringify({kids}))}catch(x){}});
+addEventListener('pageshow',()=>badges());
 let mode=d.names.length?'':'add',who='';
 const mk=(t,c,x,f)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;if(f)e.onclick=f;return e},set=(m,n)=>{mode=m;who=n||'';draw()};
 function form(v,ok){const f=document.createElement('form'),i=mk('input'),n=mk('small','note');i.maxLength=14;i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','words');i.placeholder='Name';i.setAttribute('aria-label','Name');i.value=v;f.append(i,mk('button','ok','OK'));
  f.onsubmit=e=>{e.preventDefault();const x=i.value.trim();if(!x){i.focus();return}const m=ok(x);if(m){n.textContent=m;f.after(n)}};return[f,i]}
-function draw(){const w=$('#who');w.textContent='';const names=d.names;
+function draw(){badges();const w=$('#who');w.textContent='';const names=d.names;
  if(mode==='one'){w.append(mk('span','','Change name'));const[f,i]=form(who,x=>{const o=names.find(n=>n!==who&&id(n)===id(x));if(o)return 'That name is already here.';rename(who,x);set('')});w.append(f,mk('button','nm','Remove',()=>set('sure',who)),mk('button','nm','Cancel',()=>set('')));i.focus();return}
  if(mode==='sure'){w.append(mk('span','','Remove '+who+'?'),mk('button','nm on','Yes, remove',()=>{remove(who);set(d.names.length?'':'add')}),mk('button','nm','Keep',()=>set('')));return}
  w.append(mk('span','',mode==='pick'?'Which name?':names.length?'Who is playing?':'What is your name?'));
