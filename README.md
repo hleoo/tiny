@@ -2,7 +2,7 @@
 
 <img src="images/banner.png" alt="Tiny Games, with a bunny and a kitten under a rainbow" width="100%">
 
-**Seven cute little games for kids. No ads, no accounts, no internet needed after the first visit.**
+**Eight cute little games for kids. No ads, no accounts, no internet needed after the first visit.**
 
 ### [🎈 Play now 🎈](https://hleoo.github.io/tiny/)
 
@@ -54,11 +54,17 @@ Count the pictures, then pop the balloon with the right number. Touch each pictu
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top" align="center">
-<a href="https://hleoo.github.io/tiny/tidy-up/"><img src="images/tidy-up.jpg" width="62%" alt="Tidy Up!: a messy bedroom and a card that says SOCKS"></a>
+<td width="50%" valign="top">
+<a href="https://hleoo.github.io/tiny/tidy-up/"><img src="images/tidy-up.jpg" alt="Tidy Up!: a messy bedroom and a card that says SOCKS"></a>
 <h3>🧦 Tidy Up!</h3>
 Read the word, then find the things in a messy room. A small picture helps early readers, and some things hide under others.
 <br><br><b>Age 3 and up</b>, with a harder mode for confident readers
+</td>
+<td width="50%" valign="top">
+<a href="https://hleoo.github.io/tiny/bunny-piano/"><img src="images/bunny-piano.jpg" alt="Bunny Piano: white bunnies singing on colorful piano keys"></a>
+<h3>🎹 Bunny Piano</h3>
+Play freely, follow the glowing bunny through a song, record your own tunes or copy the melody. A music staff can be switched on for young piano students.
+<br><br><b>Age 3 and up</b>
 </td>
 </tr>
 </table>
@@ -94,6 +100,7 @@ tiny/
 ├── magic-fishing/
 ├── balloon-party/
 ├── tidy-up/
+├── bunny-piano/
 └── images/               pictures for this page
 ```
 

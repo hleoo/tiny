@@ -22,7 +22,7 @@ form{display:flex;gap:8px;max-width:100%}input{width:min(230px,52vw);font-size:2
 .game svg{display:block;width:100%}.game strong{display:block;font-size:29px;line-height:1.1;padding:13px 10px 15px;font-weight:700}
 @media(max-width:1080px){.games{width:min(800px,100%);gap:18px}.game{flex-basis:210px;max-width:250px}}
 @media(max-width:640px){.games{gap:14px}.game{flex-basis:140px;max-width:calc(50% - 7px);border-radius:30px;border-width:5px}h1{-webkit-text-stroke-width:9px}body{gap:20px}.game strong{font-size:18px;padding:9px 4px 11px}}
-@media(max-height:500px) and (orientation:landscape){body{gap:12px;padding-top:12px;padding-bottom:14px}h1{font-size:42px;-webkit-text-stroke-width:8px}.who{padding:7px 14px;font-size:18px}.nm,.ok,input{font-size:18px;padding-top:6px;padding-bottom:6px}.games{width:100%;gap:10px;display:grid;grid-template-columns:repeat(7,1fr)}.game{flex:1 1 140px;max-width:none;border-radius:26px;border-width:5px}.game strong{font-size:14px;padding:6px 3px 8px}}
+@media(max-height:500px) and (orientation:landscape){body{gap:12px;padding-top:12px;padding-bottom:14px}h1{font-size:42px;-webkit-text-stroke-width:8px}.who{padding:7px 14px;font-size:18px}.nm,.ok,input{font-size:18px;padding-top:6px;padding-bottom:6px}.games{width:100%;gap:10px;display:grid;grid-template-columns:repeat(8,1fr)}.game{flex:1 1 140px;max-width:none;border-radius:26px;border-width:5px}.game strong{font-size:14px;padding:6px 3px 8px}}
 </style></head><body>
 <svg id="sky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 <h1>Tiny <b>Games</b></h1>
@@ -35,6 +35,7 @@ form{display:flex;gap:8px;max-width:100%}input{width:min(230px,52vw);font-size:2
  <a class="game" href="magic-fishing/index.html"><svg viewBox="0 0 320 210" id="p5"></svg><strong>Magic Fishing</strong></a>
  <a class="game" href="balloon-party/index.html"><svg viewBox="0 0 320 210" id="p6"></svg><strong>Balloon Party</strong></a>
  <a class="game" href="tidy-up/index.html"><svg viewBox="0 0 320 210" id="p7"></svg><strong>Tidy Up!</strong></a>
+ <a class="game" href="bunny-piano/index.html"><svg viewBox="0 0 320 210" id="p8"></svg><strong>Bunny Piano</strong></a>
 </nav>
 <script>
 (()=>{"use strict";
@@ -98,6 +99,7 @@ $('#p3').innerHTML='<rect width="320" height="210" fill="#ffe9b8"/>'+at('cupcake
 const fl=(x,y,r,c)=>[0,1,2,3,4,5].map(i=>`<circle cx="${x+Math.cos(i*1.047)*r*.62}" cy="${y+Math.sin(i*1.047)*r*.62}" r="${r*.46}" fill="${c}"/>`).join('')+`<circle cx="${x}" cy="${y}" r="${r*.42}" fill="#fff6cf"/>`;
 $('#p4').innerHTML='<rect width="320" height="210" fill="#d9c8fd"/>'+cloud(52,44,.55)+cloud(270,50,.6)+'<path d="M0 172Q90 146 180 168T320 160V210H0z" fill="#b9dfb8"/><path d="M160 30L112 160M160 30L208 160M130 114H190" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>'+[0,1,2,3,4,5].map(i=>fl(160-i*9.600,30+i*26,17,i%2?'#ffb8dc':'#ff86bd')).join('')+[1,2,3,4,5].map(i=>fl(160+i*9.600,30+i*26,17,i%2?'#b98cf5':'#dcc6ff')).join('')+fl(148,114,15,'#ffd24f')+fl(173,114,15,'#ffd24f')+at('bunny',20,128,68)+at('apple',236,128,62);
 $('#p6').innerHTML='<rect width="320" height="210" fill="#cdeee0"/>'+cloud(50,36,.5)+cloud(276,46,.5)+'<path d="M0 176Q90 152 180 172T320 164V210H0z" fill="#d3b0f7"/><rect x="38" y="24" width="170" height="146" rx="28" fill="#fffafd"/>'+[[50,32],[98,32],[146,32],[74,96],[122,96]].map(q=>at('apple',q[0],q[1],52)).join('')+bal(258,92,44,'#ff5ca6',0,'5')+[[222,30,'#ffdb5c'],[300,132,'#b58cf0'],[214,150,'#8cc0fb'],[296,22,'#ff86b8'],[24,108,'#ffb072'],[18,60,'#8fdca0']].map((q,i)=>`<rect x="${q[0]}" y="${q[1]}" width="9" height="15" rx="3" fill="${q[2]}" transform="rotate(${i*37} ${q[0]} ${q[1]})"/>`).join('');
+$('#p8').innerHTML='<rect width="320" height="210" fill="#d8c5fc"/>'+RB.map((c,i)=>`<circle cx="160" cy="130" r="${112-i*9}" fill="none" stroke="${c}" stroke-width="9.500" opacity=".75"/>`).join('')+'<rect x="14" y="84" width="292" height="126" rx="20" fill="#8d62d9"/>'+['#ff8fa9','#ffb56b','#ffdc5c','#8ddba0','#74d0ec'].map((c,i)=>`<rect x="${24+i*55}" y="94" width="51" height="106" rx="11" fill="#fff"/><rect x="${32+i*55}" y="176" width="35" height="19" rx="7" fill="${c}"/>`+at('bunny',26+i*55,i===2?112:130,47)).join('')+[0,1,3].map(i=>`<rect x="${61+i*55}" y="94" width="29" height="44" rx="7" fill="#4b3573"/>`).join('')+[[70,46,'#ff8fa9'],[160,30,'#ffdc5c'],[246,50,'#74d0ec']].map(q=>`<ellipse cx="${q[0]}" cy="${q[1]+20}" rx="10" ry="7.500" fill="${q[2]}" stroke="#fff" stroke-width="3" transform="rotate(-18 ${q[0]} ${q[1]+20})"/><path d="M${q[0]+9} ${q[1]+17}V${q[1]-10}l13 7" fill="none" stroke="${q[2]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
 {/* ---- messy room things; most come in five colors ---- */
 const CO={pink:['#ff8fc0','#d9609a','#ffd3e7'],blue:['#74b4fb','#4384d2','#d3e8ff'],yellow:['#ffd44f','#dc9f1c','#fff2b5'],green:['#7fd49a','#4ba56a','#d6f5df'],purple:['#b68cf3','#8357cb','#e7d9ff']},CN=Object.keys(CO);
 const DRAW={
@@ -180,7 +182,7 @@ $('#p5').innerHTML='<rect width="320" height="210" fill="#ffe3f1"/>'+RB.map((c,i
 const KEY='tiny-player';let d={name:'',names:[]};try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.names))d=x;else{const b=JSON.parse(localStorage.getItem('balloon-math-pop-v1'));if(b){d.names=[...new Set(b.runs.map(r=>r.name))].slice(-6);d.name=d.names.includes(b.last)?b.last:d.names[0]||''}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
 /* renaming moves the saved progress of every game along with the name */
-const KIDS=['peekaboo-pairs-v1','bunny-mart-v1','letter-garden-v1','magic-fishing-v1','counting-party-v1','tidy-up-v1'],id=n=>'k:'+n.trim().toLowerCase();
+const KIDS=['peekaboo-pairs-v1','bunny-mart-v1','letter-garden-v1','magic-fishing-v1','counting-party-v1','tidy-up-v1','bunny-piano-v1'],id=n=>'k:'+n.trim().toLowerCase();
 function store(k,f){try{const x=JSON.parse(localStorage.getItem(k));if(x){f(x);localStorage.setItem(k,JSON.stringify(x))}}catch(e){}}
 function rename(a,b){const p=id(a),q=id(b),move=o=>{if(o&&p!==q&&o[p]!==undefined){o[q]=o[p];delete o[p]}};KIDS.forEach(k=>store(k,x=>move(x.kids)));
  store('balloon-math-pop-v1',x=>{move(x.reach);(x.runs||[]).forEach(r=>{if(id(r.name)===p)r.name=b});if(x.last&&id(x.last)===p)x.last=b});
