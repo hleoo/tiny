@@ -2,7 +2,7 @@
 
 <img src="images/banner.png" alt="Tiny Games, with a bunny and a kitten under a rainbow" width="100%">
 
-**Eight cute little games for kids. No ads, no accounts, no internet needed after the first visit.**
+**Nine cute little games for kids. No ads, no accounts, no internet needed after the first visit.**
 
 ### [🎈 Play now 🎈](https://hleoo.github.io/tiny/)
 
@@ -67,6 +67,14 @@ Play freely, follow the glowing bunny through a song, record your own tunes or c
 <br><br><b>Age 3 and up</b>
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top" align="center">
+<a href="https://hleoo.github.io/tiny/jingle-plane/"><img src="images/jingle-plane.jpg" width="62%" alt="Jingle Plane: a bunny flying a purple biplane over a snowy village"></a>
+<h3>✈️ Jingle Plane</h3>
+Fly a biplane over an endless Christmas world in 3D. Change lanes to collect 26 kinds of ornaments, dodge sleepy clouds, and hang everything on your own tree. Little pilots fly forever, big pilots have three hearts.
+<br><br><b>Age 3 and up</b>
+</td>
+</tr>
 </table>
 
 ## 📱 Put it on an iPad or iPhone
@@ -101,6 +109,7 @@ tiny/
 ├── balloon-party/
 ├── tidy-up/
 ├── bunny-piano/
+├── jingle-plane/
 └── images/               pictures for this page
 ```
 
@@ -113,7 +122,7 @@ tiny/
 
 ## 💜 Thanks
 
-The rounded lettering is [Fredoka](https://fonts.google.com/specimen/Fredoka), an open-source font.
+The rounded lettering is [Fredoka](https://fonts.google.com/specimen/Fredoka), an open-source font. The 3D flying in Jingle Plane is drawn with [three.js](https://threejs.org), used under the MIT License.
 
 <div align="center">
 
