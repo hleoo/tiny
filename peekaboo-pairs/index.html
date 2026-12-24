@@ -134,9 +134,10 @@ const kid='k:'+name.trim().toLowerCase(),me=all.kids[kid]=all.kids[kid]||{level:
 let ac;const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}};
 function tone(m,t=0,d=.6,v=.16,type='triangle'){if(!ac||all.mute)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.015);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.05)}
 const sfx={flip(){tone(ri(0,1)?79:76,0,.18,.09,'sine')},ok(){[76,79,84].forEach((m,i)=>tone(m,i*.09))},no(){tone(67,.4,.25,.08,'sine');tone(64,.52,.3,.08,'sine')},wow(){[60,64,67,72,76,79,84,88,91].forEach((m,i)=>tone(m,i*.075,.8,.13))},win(){[72,72,79,79,81,81,79,84].forEach((m,i)=>tone(m,i*.17,.6,.17))}};
-let voice=null;const syn=window.speechSynthesis;const findVoice=()=>{const v=syn.getVoices().filter(x=>/^en/i.test(x.lang));voice=v.find(x=>/Samantha|Ava|Jenny|Aria|Google US English/i.test(x.name))||v.find(x=>/en.US/i.test(x.lang))||v[0]||null};
+/* only voices that run on the device itself, so no spoken text goes online */
+let voice=null;const syn=window.speechSynthesis;const findVoice=()=>{const v=syn.getVoices().filter(x=>/^en/i.test(x.lang)&&x.localService);voice=v.find(x=>/Samantha|Ava|Zira|Jenny|Aria/i.test(x.name))||v.find(x=>/en.US/i.test(x.lang))||v[0]||null};
 if(syn){findVoice();syn.onvoiceschanged=findVoice}
-function say(...w){if(!syn||all.mute)return;try{syn.cancel();w.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=.85;u.pitch=1.300;syn.speak(u)})}catch(e){}}
+function say(...w){if(!syn||all.mute)return;if(!voice)findVoice();if(!voice)return;try{syn.cancel();w.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.voice=voice;u.rate=.85;u.pitch=1.300;syn.speak(u)})}catch(e){}}
 
 /* confetti */
 const cv=$('#fx'),cx=cv.getContext('2d');let bits=[],raf=0,D=1;const CC=['#ff9cc8','#ffdb5c','#b58cf0','#8cc0fb','#8fdca0','#fff'];
