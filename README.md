@@ -1,2 +1,90 @@
-# tiny
-Tiny games
+<div align="center">
+
+<img src="images/banner.png" alt="Tiny Games, with a bunny and a kitten under a rainbow" width="100%">
+
+**Four cute little games for kids. No ads, no accounts, no internet needed after the first visit.**
+
+### [🎈 Play now 🎈](https://hleoo.github.io/tiny/)
+
+</div>
+
+## 🌈 The games
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://hleoo.github.io/tiny/balloon-math/"><img src="images/balloon-math.jpg" alt="Balloon Math Pop: balloons with numbers floating over a bunny meadow"></a>
+<h3>🎈 Balloon Math Pop</h3>
+Pop the balloon with the right answer. 63 levels climb gently from 2 + 3 to times tables and three-number questions, each with its own background.
+<br><br><b>Age 6 and up</b>
+</td>
+<td width="50%" valign="top">
+<a href="https://hleoo.github.io/tiny/peekaboo-pairs/"><img src="images/peekaboo-pairs.jpg" alt="Peekaboo Pairs: cards with animals and smiling shapes"></a>
+<h3>🐰 Peekaboo Pairs</h3>
+Find the matching pictures. Two letters hide in every level, and each one brings a rainbow surprise.
+<br><br><b>Age 3 and up</b>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://hleoo.github.io/tiny/bunny-mart/"><img src="images/bunny-mart.jpg" alt="Bunny Mart: a toy cash register with bakery items"></a>
+<h3>🛒 Bunny Mart</h3>
+A pretend cash register for playing shop with real toys. Scan, take coins or a card, give change and print a receipt.
+<br><br><b>Age 3 and up</b>, with a calculator mode for older kids
+</td>
+<td width="50%" valign="top">
+<a href="https://hleoo.github.io/tiny/letter-garden/"><img src="images/letter-garden.jpg" alt="Letter Garden: a bee leaving flowers along the letter A"></a>
+<h3>🌸 Letter Garden</h3>
+Guide the bee along each capital letter and watch flowers bloom behind it. Wobbly lines are welcome.
+<br><br><b>Age 3 and up</b>
+</td>
+</tr>
+</table>
+
+## 📱 Put it on an iPad or iPhone
+
+1. Open the [game page](https://hleoo.github.io/tiny/) in Safari.
+2. Tap **Share**, then **Add to Home Screen**.
+3. Open the new icon once while online and wait about 10 seconds.
+
+After that, the games open without internet.
+
+## 🔒 Private by design
+
+- Names, scores and progress stay on the device.
+- There are no ads, trackers, accounts or analytics.
+- The Scan button in Bunny Mart is pretend. It never uses the camera.
+- Spoken words use only the voices already on the device.
+
+## 🧸 For grown-ups who like code
+
+Each game is a single HTML file with its pictures, sounds and font built in. There is nothing to install or build.
+
+```text
+tiny/
+├── index.html            the menu
+├── sw.js                 keeps the games for offline play
+├── icon.png              the Home Screen icon
+├── balloon-math/
+├── peekaboo-pairs/
+├── bunny-mart/
+├── letter-garden/
+└── images/               pictures for this page
+```
+
+**To add a game**
+
+1. Make a folder with its own `index.html`.
+2. Add a button for it in the main `index.html`.
+3. Add its path to `FILES` in `sw.js`, and raise the number in `CACHE`.
+4. Save its progress under a new name, because all the games share the same browser storage.
+
+## 💜 Thanks
+
+The rounded lettering is [Fredoka](https://fonts.google.com/specimen/Fredoka), an open-source font.
+
+<div align="center">
+
+Made with love, for tiny hands. 🐾
+
+</div>
