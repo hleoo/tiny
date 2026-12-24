@@ -15,7 +15,7 @@ h1{font-size:clamp(50px,10vw,96px);line-height:.95;font-weight:700;color:#fff;-w
 .who span{padding:0 6px}.nm{font-size:22px;padding:9px 20px;border-radius:99px;background:#f0e0fc;overflow-wrap:anywhere}.nm.on{background:#e0317f;color:#fff}
 form{display:flex;gap:8px;max-width:100%}input{width:min(230px,52vw);font-size:22px;padding:8px 18px;border-radius:99px;border:4px solid #d9b5ec;background:#fff;-webkit-user-select:text;user-select:text}input::placeholder{color:#8f6ba6}
 .ok{background:#e0317f;color:#fff;border-radius:99px;padding:8px 20px;font-size:22px}
-.games{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;width:min(860px,100%)}
+.games{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;width:min(1160px,100%)}
 .game{flex:1 1 280px;max-width:390px;text-decoration:none;color:inherit;border-radius:44px;border:8px solid #fff;overflow:hidden;background:#fff;box-shadow:0 10px 0 #b98be0,0 22px 40px rgba(75,29,110,.22);transition:transform .15s}
 .game:hover{transform:translateY(-5px)}.game:active{transform:translateY(6px)}
 .game svg{display:block;width:100%}.game strong{display:block;font-size:29px;line-height:1.1;padding:13px 10px 15px;font-weight:700}
@@ -27,6 +27,7 @@ form{display:flex;gap:8px;max-width:100%}input{width:min(230px,52vw);font-size:2
 <nav class="games">
  <a class="game" href="balloon-math/index.html#menu"><svg viewBox="0 0 320 210" id="p1"></svg><strong>Balloon Math Pop</strong></a>
  <a class="game" href="peekaboo-pairs/index.html"><svg viewBox="0 0 320 210" id="p2"></svg><strong>Peekaboo Pairs</strong></a>
+ <a class="game" href="bunny-mart/index.html"><svg viewBox="0 0 320 210" id="p3"></svg><strong>Bunny Mart</strong></a>
 </nav>
 <script>
 (()=>{"use strict";
@@ -86,6 +87,7 @@ const bal=(x,y,r,c,c2,t)=>`<path d="M${x} ${y+r*1.150}q8 18 0 34" stroke="#fff" 
 $('#p1').innerHTML='<rect width="320" height="210" fill="#ffb3d9"/>'+cloud(60,42,.6)+cloud(262,60,.55)+'<path d="M0 165Q90 135 180 160T320 150V210H0z" fill="#d3b0f7"/>'+at('bunny',128,138,64)+bal(72,92,38,'#a35be6',0,'3')+bal(160,68,40,'#ff4f9f',0,'+')+bal(250,96,38,'#ffb917',0,'5');
 const card=(x,y,r,inn,b)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-40" y="-47" width="80" height="94" rx="18" fill="${b}" stroke="#fff" stroke-width="6"/>${inn}</g>`;
 $('#p2').innerHTML='<rect width="320" height="210" fill="#c9b0fa"/>'+RB.map((c,i)=>`<circle cx="160" cy="225" r="${190-i*13}" fill="none" stroke="${c}" stroke-width="13.500" opacity=".6"/>`).join('')+card(68,116,-9,at('mermaid',-32,-34,64),'#fffaff')+card(252,116,9,at('mermaid',-32,-34,64),'#fffaff')+card(160,98,0,'<text y="25" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="70" fill="#fff" stroke="#8a5fd6" stroke-width="12" paint-order="stroke" stroke-linejoin="round">A</text>','#ffe6b3');
+$('#p3').innerHTML='<rect width="320" height="210" fill="#ffe9b8"/>'+at('cupcake',18,62,76)+at('apple',226,62,76)+'<rect x="100" y="66" width="120" height="58" rx="14" fill="#4b3573"/><text x="160" y="110" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="42" fill="#c9ffe4">12</text><path d="M86 124h148l14 50H72z" fill="#b58cf0"/>'+[0,1,2,3,4].map(i=>`<rect x="${98+i*26}" y="${134}" width="19" height="13" rx="5" fill="#fff"/><rect x="${95+i*27.500}" y="${153}" width="19" height="13" rx="5" fill="${i%2?'#ffdb5c':'#ffb0d8'}"/>`).join('')+'<rect x="62" y="174" width="196" height="26" rx="8" fill="#8560c9"/><rect x="142" y="183" width="36" height="8" rx="4" fill="#ffdb5c"/>'+[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*40} 0h40v30a20 20 0 01-40 0z" fill="${i%2?'#fff':'#ff8fc0'}"/>`).join('');
 /* names stay on this device; every game reads the chosen one */
 const KEY='tiny-player';let d={name:'',names:[]};try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.names))d=x;else{const b=JSON.parse(localStorage.getItem('balloon-math-pop-v1'));if(b){d.names=[...new Set(b.runs.map(r=>r.name))].slice(-6);d.name=d.names.includes(b.last)?b.last:d.names[0]||''}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
@@ -95,5 +97,6 @@ function draw(focus){const w=$('#who');w.textContent='';const s=document.createE
  if(!adding){const b=document.createElement('button');b.className='nm';b.textContent='+';b.setAttribute('aria-label','Add a name');b.onclick=()=>{adding=true;draw(1)};w.append(b);return}
  const f=document.createElement('form');f.innerHTML='<input maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Name" aria-label="Name"><button class="ok">OK</button>';f.onsubmit=e=>{e.preventDefault();const n=f.firstChild.value.trim();if(!n)return;const o=d.names.find(x=>x.toLowerCase()===n.toLowerCase());if(!o)d.names.push(n);d.name=o||n;adding=false;save();draw()};w.append(f);if(focus)f.firstChild.focus()}
 save();draw();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script></body></html>
