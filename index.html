@@ -200,6 +200,6 @@ function draw(){const w=$('#who');w.textContent='';const names=d.names;
  if(mode==='add'){const[f,i]=form('',x=>{const o=names.find(n=>id(n)===id(x));if(!o)names.push(x);d.name=o||x;save();set('')});w.append(f);if(names.length){w.append(mk('button','nm','Cancel',()=>set('')));i.focus()}return}
  const a=mk('button','nm','+',()=>set('add'));a.setAttribute('aria-label','Add a name');const p=mk('button','nm pen','',()=>set(names.length===1?'one':'pick',names[0]));p.setAttribute('aria-label','Change a name');p.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20l1.200-5L16 4.200a2 2 0 013 0l.8.8a2 2 0 010 3L9 18.800z" fill="#b58cf0" stroke="#4b1d6e" stroke-width="2" stroke-linejoin="round"/></svg>';w.append(a,p)}
 save();draw();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 })();
 </script></body></html>
